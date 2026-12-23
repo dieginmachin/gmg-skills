@@ -1,4 +1,5 @@
 // Builds docs/ from the skills and site.json. Run: node build.mjs
+import { footer } from "./footer.mjs";
 import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync } from "node:fs";
 const S = JSON.parse(read("site.json", "utf8")), RAW = "https://raw.githubusercontent.com/dieginmachin/gmg-skills/main", REPO = "https://github.com/dieginmachin/gmg-skills", URL_ = "https://dieginmachin.github.io/gmg-skills/";
 const book = from => `https://calendio.ai/diego-garza/intro-call?utm_source=gmg-skills&amp;utm_content=${from}`;
@@ -35,12 +36,12 @@ function md(src) {
   end(); return out.join("\n");
 }
 
-const page = ({ title, desc, up, path, body, from, run = "" }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${URL_}${path}"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${URL_}${path}"><meta property="og:image" content="${URL_}card.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${up}icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500;700&amp;display=swap"><link rel="stylesheet" href="${up}site.css"></head><body>
+const page = ({ title, desc, up, path, body, from, run = "" }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${URL_}${path}"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${URL_}${path}"><meta property="og:image" content="${URL_}card.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${up}icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500;700&amp;display=swap"><link rel="stylesheet" href="${up}site.css"><link rel="stylesheet" href="${up}footer.css"></head><body>
 <header class="nav"><div class="w"><a class="name" href="https://goodmeetsgreat.com">goodmeetsgreat</a><a href="${up || "./"}#skills">Skills</a><a href="${up || "./"}#install">Install</a><a href="${REPO}">GitHub</a>${go(book(from + "-nav"), "Book a call", "white")}</div></header>
 <main>${body}
 <section class="call"><div class="texture" id="texture"></div><div class="w"><h2>Rather have us run it?</h2><p>GoodMeetsGreat is a B2B outbound agency. We find the companies, write to the right person and book the calls. Bring your estimate, or we'll go through it together in 30 minutes.</p>${go(book(from + "-end"), "Book a call", "white")}</div></section></main>
-<footer class="w foot"><span>Open source by <a href="https://goodmeetsgreat.com">GoodMeetsGreat</a></span><a href="${REPO}">Code</a><a href="https://dieginmachin.github.io/lead-router/">Lead Router app</a><a href="${REPO}/blob/main/LICENSE">MIT license</a></footer>
-<div class="sr" role="status" id="status"></div>${run}<script src="${up}site.js"></script></body></html>`;
+${footer({ from: "gmg-skills", repo: "gmg-skills" })}
+<div class="sr" role="status" id="status"></div>${run}<script src="${up}site.js"></script><script src="${up}footer.js"></script></body></html>`;
 
 const SHAPE = ["wide", "slim", "", "", "full"], K = S.skills;
 const card = (k, i) => `<article class="card ${SHAPE[i]}${i === 0 || i === 4 ? " dark" : ""} wait"><div><h3><a href="skills/${k.id}/">${k.name}</a></h3><p>${k.what}</p></div>${viz(k)}<div class="acts">${copy(k)}<a class="more" href="skills/${k.id}/">See a real run</a></div></article>`;
