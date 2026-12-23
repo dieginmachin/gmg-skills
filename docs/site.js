@@ -4,7 +4,7 @@
 
   // Copy buttons
   for (const b of $$("[data-copy]")) b.addEventListener("click", async () => {
-    let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { ok = false; }
+    let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { const t = Object.assign(document.createElement('textarea'), { value: b.dataset.copy, className: 'sr' }); document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); b.focus(); }
     const plain = !b.classList.contains("go"), label = b.textContent;
     $("#status").textContent = ok ? "Copied. Paste it in Claude Code." : "Copying is blocked here. Open the skill page and select the text.";
     if (!ok) { if (plain) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); } else location.href = b.closest(".card") ? b.closest(".card").querySelector("h3 a").href + "#install" : "#install"; return; }
