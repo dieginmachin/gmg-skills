@@ -1,7 +1,7 @@
 // Builds docs/ from the skills and site.json. Run: node build.mjs
 import { footer } from "./footer.mjs";
 import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync } from "node:fs";
-const S = JSON.parse(read("site.json", "utf8")), RAW = "https://raw.githubusercontent.com/dieginmachin/gmg-skills/main", REPO = "https://github.com/dieginmachin/gmg-skills", URL_ = "https://dieginmachin.github.io/gmg-skills/";
+const S = JSON.parse(read("site.json", "utf8")), RAW = "https://raw.githubusercontent.com/dieginmachin/gmg-skills/main", REPO = "https://github.com/dieginmachin/gmg-skills", URL_ = "https://skills.goodmeetsgreat.com/";
 const book = from => `https://calendio.ai/diego-garza/intro-call?utm_source=gmg-skills&amp;utm_content=${from}`;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ARROW = `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 9h15M11 4.5 16 9l-5 4.5"/></svg>`, COPY = `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 6.5h8v8h-8zM11.5 3.5h-8v8"/></svg>`;

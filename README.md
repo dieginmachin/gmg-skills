@@ -1,6 +1,6 @@
 # GoodMeetsGreat skills
 
-Five free outbound skills for [Claude Code](https://claude.com/product/claude-code), by [GoodMeetsGreat](https://goodmeetsgreat.com), a B2B lead generation agency. See real runs at **[dieginmachin.github.io/gmg-skills](https://dieginmachin.github.io/gmg-skills/)**.
+Five free outbound skills for [Claude Code](https://claude.com/product/claude-code), by [GoodMeetsGreat](https://goodmeetsgreat.com), a B2B lead generation agency. See real runs at **[skills.goodmeetsgreat.com](https://skills.goodmeetsgreat.com/)**.
 
 | Skill | Give it | Get back |
 |---|---|---|
@@ -22,7 +22,7 @@ All five, inside Claude Code:
 /plugin install gmg@goodmeetsgreat
 ```
 
-Or one at a time: open a skill on [the website](https://dieginmachin.github.io/gmg-skills/), copy its install prompt and paste it in Claude Code.
+Or one at a time: open a skill on [the website](https://skills.goodmeetsgreat.com/), copy its install prompt and paste it in Claude Code.
 
 ## Good to know
 
