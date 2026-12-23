@@ -1,0 +1,8 @@
+{
+  "name": "goodmeetsgreat",
+  "owner": { "name": "GoodMeetsGreat", "url": "https://goodmeetsgreat.com" },
+  "description": "Free outbound skills by GoodMeetsGreat, a B2B lead generation agency.",
+  "plugins": [
+    { "name": "gmg", "source": "./", "description": "Five free outbound skills for Claude Code by GoodMeetsGreat." }
+  ]
+}

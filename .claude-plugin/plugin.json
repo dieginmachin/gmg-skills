@@ -1,0 +1,9 @@
+{
+  "name": "gmg",
+  "version": "1.0.0",
+  "description": "Five free outbound skills: estimate, 50-company test, campaign diagnosis, reply desk and lead router.",
+  "author": { "name": "GoodMeetsGreat", "url": "https://goodmeetsgreat.com" },
+  "homepage": "https://dieginmachin.github.io/gmg-skills/",
+  "repository": "https://github.com/dieginmachin/gmg-skills",
+  "license": "MIT"
+}
